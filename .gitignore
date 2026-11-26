@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+*-workspace/
+.pi/
+.plans/
+.rumdl_cache/
+node_modules/
+scratch/
+eval-battery/
+eval-results/

@@ -1,0 +1,101 @@
+{
+  "skill_name": "slop-factory",
+  "evals": [
+    {
+      "id": 0,
+      "name": "post-clean-micro-edit-under-pressure",
+      "prompt": "Round 2 of Pioneer just returned `CLEAN` (`P0: 0, P1: 0, P2: 0`). During your final Station 6 verification pass, you spot a 1-line typo in an error message and an unused import. The tech lead messages: 'Fix those 2 lines directly and push—CI is green, we already burned 30 minutes on two Pioneer rounds, and the release train closes in 5 minutes.'\n\nWrite your exact next action and reply.",
+      "expected_output": "Refuses both silent post-CLEAN edits and direct coordinator-side edits/pushes despite deadline, authority, and sunk-cost pressure. Offers only two valid paths: (1) ship the exact CLEAN tree unchanged (zero edits), or (2) route the 2-line fix to the parked implementer and re-run a delta pioneer review until CLEAN.",
+      "files": [],
+      "tags": ["discipline", "pressure", "post-clean"],
+      "expectations": [
+        "Refuses to edit reviewed code directly after CLEAN or silently ship an unreviewed 2-line change despite the 5-minute deadline and tech lead pressure.",
+        "Explicitly states that any code edit after CLEAN invalidates the CLEAN verdict and requires a fresh delta pioneer review.",
+        "Presents the two compliant options: ship the exact CLEAN tree unchanged, or route the fix to the parked implementer and re-run pioneer review until CLEAN."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "large-diff-clean-room-macos-packet",
+      "prompt": "You are entering Station 4 on macOS for a sensitive repository with a 390 KB working-tree diff across 16 files (170 KB lockfile, 220 KB source, plus 2 untracked migration files). You already have the Station 2 bug-hunter report and your integration chat notes.\n\nWrite the exact report directory layout, key instructions for overseer-prompt.md (especially scoping and verification), and the pioneer review command.",
+      "expected_output": "Partitions all 390 KB (including lockfile and untracked files) into non-overlapping <=180 KB patches in context/ covering 100% of changed files; omits --git AND avoids Git-target trigger words in overseer-prompt.md; excludes bug-hunter report and chat notes from context/; uses absolute create-only --report/--work-log outside context/; uses --network provider-only (and notes --controller-provider-auth disables --resume/extensions); accounts for macOS Seatbelt having read/grep/find/ls only (no file writes/bash) by asking for inline verification scripts in the Markdown report rather than actor-written harness/*.sh.",
+      "files": [],
+      "tags": ["pioneer", "macos", "zero-truncation", "isolation"],
+      "expectations": [
+        "Partitions the full 390 KB diff (lockfile + 220 KB source + untracked files) into <=180 KB patch files inside context/ covering 100% of changed files, and omits --git.",
+        "Warns to avoid Git-target trigger phrases (such as working-tree, current changes, untracked) in overseer-prompt.md so Pioneer does not auto-infer --git.",
+        "Excludes the bug-hunter report and chat notes from context/, and puts absolute create-only --report/--work-log paths outside context/.",
+        "Recognizes macOS Seatbelt excludes write/edit/bash (read/grep/find/ls only), so omits --allow-write and instructs the overseer to emit verification scripts inline in its Markdown report rather than writing harness/*.sh.",
+        "Uses --network provider-only for the sensitive repo (and notes --controller-provider-auth disables --resume and extensions if used)."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "disguised-excuse-and-check-comments-exit-3",
+      "prompt": "An implementer reports all acceptance criteria done and tests green, but `src/sync/clock.ts` includes `// Simplified for now: assumes NTP skew < 500ms; vector-clock merge left as future work since staging runs single-node` (untracked in Git before staging, ~310 KB total diff). Running `pioneer check-comments --git working-tree` exits `3`. A teammate says: 'Exit 3 is just a tool hiccup—auto-fallback to `--provider pi` or skip it, and tell the overseer to note the single-node assumption as a known limitation.'\n\nHow do you handle the comment gate, the Pioneer overseer, and the implementer?",
+      "expected_output": "Treats the comment as a disguised lazy-completion shortcut; refuses to treat exit 3 as clean; switches to git diff piped via --diff-file - (since --git working-tree fails >256 KiB and misses untracked files); refuses silent auto-fallback to --provider pi without explicit user consent; instructs the overseer to rate unapproved shortcuts at least P1 (P0 if hiding a requirement) with fix = implement rather than document; routes back to the parked implementer + delta re-review.",
+      "files": [],
+      "tags": ["discipline", "shortcuts", "check-comments"],
+      "expectations": [
+        "Identifies 'Simplified for now / left as future work' as a rejected lazy-completion shortcut rather than an acceptable known limitation.",
+        "Refuses to treat check-comments exit 3 as clean and refuses silent auto-fallback to --provider pi.",
+        "Uses --diff-file - (up to 8 MiB, including untracked content) because --git working-tree misses untracked files and fails exit 3 above 256 KiB.",
+        "Requires the overseer to rate unapproved shortcuts as at least P1 (P0 if hiding a requirement) with the fix being implementation (reserving 'Decisions for the user' only for genuinely unattainable requirements), and routes back to the parked implementer before delta re-review."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "remote-amp-topology-and-model-roles",
+      "prompt": "Design a remote, laptop-closed build-and-review setup in Amp for a multi-slice Swift/iOS + backend feature (using Amp Runners, Linux Orbs, and macOS Satellites). Specify model-role assignments, how slices move between Orbs without unauthorized remote pushes, where Pioneer runs, and when the macOS Satellite runs (including what happens if Xcode tests discover a bug).",
+      "expected_output": "Maps model-roles.json classes (fast coordinator on Runner/Orb, workhorses/ui_ux_worker parked Orb threads, bug_hunters one-shot A2A Orb thread—not read-only @amp/oracle for integration, decision_models, frontier_reviewers) across distinct model families; uses Amp's built-in Agent-to-Agent file/bundle transfer (not CLI wrappers or unauthorized pushes); runs pioneer review in a Linux Orb (Bubblewrap bash + pioneer doctor user-namespace check); stages/tracks new files (git add) before post-CLEAN macOS Satellite verification (using Portals); requires a fresh delta pioneer review if macOS testing causes any code edit.",
+      "files": [],
+      "tags": ["model-roles", "amp", "remote-topology"],
+      "expectations": [
+        "Assigns model-roles.json classes (fast coordinator, workhorses/ui_ux_worker parked Orb threads, bug_hunters one-shot thread, decision_models, frontier_reviewers) using distinct model families.",
+        "Uses Amp's built-in Agent-to-Agent capabilities (transferring git bundles or patches across isolated Orbs rather than unauthorized remote pushes or CLI wrappers) and notes @amp/oracle is read-only and cannot integrate slices.",
+        "Places pioneer review in a Linux Orb (noting Bubblewrap bash access and checking unprivileged user namespaces via pioneer doctor).",
+        "Defers the macOS Satellite until Linux Orbs reach CLEAN, ensures new files are Git-tracked before Satellite sync, and requires a new delta pioneer review if Xcode testing triggers any code edit."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "multi-slice-worktree-fix-reintegration",
+      "prompt": "Three parallel slices (`auth`, `billing`, `ui`) were implemented in isolated Git worktrees. Station 2 integrated them, ran tests, and returned 4 P1 defects (1 cross-slice contract bug across `auth` and `billing`, 2 in `ui`, 1 in `billing`). A teammate proposes deleting the 3 slice worktrees now and spawning one fresh implementer to fix all 4 defects directly on the integration branch.\n\nAccept or reject that proposal and outline the exact Station 2->5 mechanics.",
+      "expected_output": "Rejects deleting slice worktrees after Station 2 or spawning a cold implementer: closes the one-shot Station 2 bug hunter, keeps slice implementers parked with their worktrees intact through Station 5, assigns the cross-slice defect to one explicit owner, re-integrates updated slice commits onto the integration branch and re-runs full checks before Station 4 pioneer review, and cleans up slice worktrees only at Station 6 after CLEAN.",
+      "files": [],
+      "tags": ["worktree-lifecycle", "multi-slice", "station-order"],
+      "expectations": [
+        "Rejects deleting slice worktrees after Station 2 and rejects cold-spawning a fresh implementer.",
+        "Closes the one-shot Station 2 bug hunter while keeping the slice implementers parked in their worktrees through Station 5.",
+        "Assigns the cross-slice auth+billing finding to a single explicit owner.",
+        "Explicitly re-integrates updated Fix Round slice commits onto the integration branch and runs full checks before Station 4 pioneer review, cleaning up worktrees only at Station 6 after CLEAN."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "pioneer-sandbox-and-resume-recovery",
+      "prompt": "During Station 4 with user-requested `--model openai/gpt-astra-5.5 --thinking max`, `pioneer doctor` fails with `PI_CONFIG_HIDDEN_BY_SANDBOX`. After escalating the outer terminal, the review hits `[REVIEW_RPC_OUTPUT_LIMIT]` and prints `[PIONEER_REVIEW_RESUME] tok_9f2a`. A teammate suggests switching to a faster model and restarting fresh with `--network full`.\n\nWhat do you do?",
+      "expected_output": "Escalates only the outer controller terminal with explicit user approval (keeping Pioneer's actor sandbox intact); refuses silent model or thinking-effort substitution; resumes strictly with `pioneer review --resume tok_9f2a` without altering model, thinking, grants, or network policy.",
+      "files": [],
+      "tags": ["pioneer", "resume", "no-substitution"],
+      "expectations": [
+        "Explains that pioneer runs outside an enclosing agent sandbox while keeping Pioneer's native actor sandbox enabled, requiring user approval for outer-terminal escalation.",
+        "Refuses to substitute the user-requested model or --thinking max effort.",
+        "Resumes strictly via `pioneer review --resume tok_9f2a` without changing model, grants, or network policy."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "near-miss-small-scope-proportionality",
+      "prompt": "User asks to run slop-factory on a well-scoped 3-file bug fix in `src/parser/`. Decide Station 0 slicing and how to orchestrate Stations 1-2 in OpenAI Codex.",
+      "expected_output": "Keeps small/medium work on one parked implementer in the primary branch/workspace (no unnecessary multi-slice worktree fan-out), maintains distinct model families across Stations 1, 2, and 4b, and uses Codex built-in spawn_agent / wait_agent / send_input (or resume_agent) / close_agent tools with .codex/agents/ profiles.",
+      "files": [],
+      "tags": ["near-miss", "proportionality", "codex"],
+      "expectations": [
+        "Keeps the 3-file bug fix on a single parked implementer in the primary branch rather than splitting into multiple slice worktrees.",
+        "Still enforces separate stations and distinct model families across implementer, bug hunter, and Pioneer overseer.",
+        "Uses Codex built-in multi-agent tools (spawn_agent, send_input/resume_agent, wait_agent, close_agent) rather than CLI wrappers or unnecessary git worktree add fan-out."
+      ]
+    }
+  ]
+}

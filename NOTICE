@@ -1,0 +1,9 @@
+slop-factory
+Copyright 2026 Sebastiano Poggi
+
+Licensed under the Apache License, Version 2.0.
+
+This skill incorporates and references external specifications:
+- Model role classes from https://sebastiano.dev/static/model-roles.json (CC0-1.0)
+- Independent review and comment-check CLI semantics from @rock3r/pioneer (https://github.com/rock3r/pioneer, UEL-1.0)
+- Skill authoring and diet methodology from rock3r/skill-creator (Apache-2.0) and nicobailon/skill-diet (MIT)

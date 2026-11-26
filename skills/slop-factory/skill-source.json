@@ -1,0 +1,46 @@
+{
+  "attribution": "Original portable slop-factory workflow skill referencing model role classes from sebastiano.dev/static/model-roles.json (CC0-1.0), isolated OS-sandboxed review/eval execution via @rock3r/pioneer (UEL-1.0), and skill authoring/diet patterns from rock3r/skill-creator (Apache-2.0) and nicobailon/skill-diet (MIT).",
+  "schemaVersion": 1,
+  "skill": "slop-factory",
+  "sources": [
+    {
+      "fetchedAt": "2026-11-26",
+      "label": "Model role classes (model-roles.json)",
+      "role": "supporting-reference",
+      "type": "upstream-reference",
+      "url": "https://sebastiano.dev/static/model-roles.json",
+      "version": "2026-11-26",
+      "versionSource": "fetchDate",
+      "license": "CC0-1.0",
+      "check": {
+        "type": "manual",
+        "reason": "Public JSON role catalog"
+      }
+    },
+    {
+      "fetchedAt": "2026-11-26",
+      "label": "Pioneer (isolated OS-sandboxed reviews and comment checks)",
+      "role": "supporting-reference",
+      "type": "upstream-reference",
+      "url": "https://github.com/rock3r/pioneer/blob/main/docs/CLI-REFERENCE.md",
+      "version": "5bdd0235e93b40d9237fdd7c7ddfe68f78cd009c",
+      "versionSource": "gitCommit",
+      "license": "UEL-1.0",
+      "check": {
+        "type": "github",
+        "repository": "rock3r/pioneer",
+        "path": "docs/CLI-REFERENCE.md",
+        "trackingRef": "main"
+      }
+    },
+    {
+      "fetchedAt": "2026-11-26",
+      "label": "slop-factory portable skill and harness mappings",
+      "role": "original-content",
+      "type": "local-original-content",
+      "version": "1.0.0",
+      "versionSource": "frontmatter",
+      "license": "Apache-2.0"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "slop-factory",
+  "description": "Multi-model build, adversarial integration review, and sandboxed Pioneer overseer loop.",
+  "owner": {
+    "name": "Sebastiano Poggi",
+    "url": "https://github.com/rock3r"
+  },
+  "plugins": [
+    {
+      "name": "slop-factory",
+      "description": "Multi-model build, adversarial integration review, and sandboxed Pioneer overseer loop until the final diff is verified clean.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

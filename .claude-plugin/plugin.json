@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "slop-factory",
+  "displayName": "Slop Factory",
+  "version": "1.0.0",
+  "description": "Multi-harness build, adversarial integration review, and sandboxed Pioneer overseer loop until the final diff is verified clean.",
+  "author": {
+    "name": "Sebastiano Poggi",
+    "url": "https://github.com/rock3r"
+  },
+  "homepage": "https://github.com/rock3r/slop-factory-plugin",
+  "repository": "https://github.com/rock3r/slop-factory-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "slop-factory",
+    "multi-model",
+    "code-review",
+    "pioneer",
+    "orchestration",
+    "skills",
+    "agents"
+  ],
+  "skills": "./skills/"
+}

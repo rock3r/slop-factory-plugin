@@ -1,0 +1,41 @@
+{
+  "name": "slop-factory",
+  "version": "1.0.0",
+  "description": "Multi-harness build, adversarial integration review, and sandboxed Pioneer overseer loop until the final diff is verified clean.",
+  "author": {
+    "name": "Sebastiano Poggi",
+    "url": "https://github.com/rock3r"
+  },
+  "homepage": "https://github.com/rock3r/slop-factory-plugin",
+  "repository": "https://github.com/rock3r/slop-factory-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "slop-factory",
+    "multi-model",
+    "code-review",
+    "pioneer",
+    "orchestration",
+    "skills",
+    "agents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Slop Factory",
+    "shortDescription": "Multi-model build, adversarial review, and Pioneer overseer loop",
+    "longDescription": "Coordinates a fast orchestrator, parked slice implementers, a one-shot Bug Hunter, a decision-model comment classifier gate, and an OS-sandboxed Pioneer frontier overseer loop until the exact final diff reaches CLEAN.",
+    "developerName": "Sebastiano Poggi",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/rock3r/slop-factory-plugin",
+    "supportURL": "https://github.com/rock3r/slop-factory-plugin/issues",
+    "capabilities": [
+      "Coordinate Fast-tier planning, parked Workhorse/UI slice implementers, and one-shot Bug-hunter integration reviews",
+      "Run Pioneer comment-classifier gates and clean-room sandboxed Frontier-reviewer overseer loops to CLEAN",
+      "Map workflows onto native built-in tools across Antigravity, Claude Code, OpenAI Codex, and remote Amp compute"
+    ],
+    "defaultPrompt": [
+      "Run the slop-factory workflow to implement and multi-model review this feature.",
+      "Prepare a clean-room Pioneer overseer context packet for our current changes.",
+      "Map the slop-factory stations onto our remote Amp Orbs and macOS Satellite."
+    ]
+  }
+}
